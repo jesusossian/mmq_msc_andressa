@@ -97,8 +97,8 @@ def lsr_std_mip(N, PP, PR, FP, FR, HP, HR, D, R, SD, SR):
 
 		#sp = model.addVars(list(range(N)), vtype=GRB.CONTINUOUS, name="sp")		
 		#sr = model.addVars(list(range(N)), vtype=GRB.CONTINUOUS, name="sr")
-		sp = model.addVars(list(range(N)), vtype=GRB.CONTINUOUS, name="sp")	# integer version
-		sr = model.addVars(list(range(N)), vtype=GRB.CONTINUOUS, name="sr") # integer version
+		sp = model.addVars(list(range(N)), vtype=GRB.INTEGER, name="sp")	# integer version
+		sr = model.addVars(list(range(N)), vtype=GRB.INTEGER, name="sr") # integer version
 
 		
 		yp = model.addVars(list(range(N)), vtype=GRB.BINARY, name="yp")
