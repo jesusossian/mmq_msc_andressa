@@ -123,7 +123,24 @@ def lsr_std_mip(N, PP, PR, FP, FR, HP, HR, D, R, SD, SR):
 		model.addConstrs(xp[i] - yp[i]*SD[i][N-1] <= 0 for i in range(N))		
 		
 		model.addConstrs(xr[i] - yr[i]*min(SR[0][i], SD[i][N-1]) <= 0 for i in range(N))
-	    
+		
+		
+		# new inequalities
+		
+		for t in range(2,N): # constraint 30
+			for l in range(t,N):
+			    model.addConstrs(sp[t-1] + gp.quicksum(SD[k][l]*(yp[k] + yr[k]) for k in range(t,l)) >= SD[t][l])
+ 
+		for t in range(1,N): # constraint 31
+			for l in range(t,N):
+			    model.addConstrs(sr[l] + gp.quicksum(SR[t][k]*(yr[k]) for k in range(t,l)) >= SR[t][l])
+
+
+		for t in range(2,N): # constraint 32
+			for l in range(t,N):
+			    model.addConstrs(sp[t-1] + gp.quicksum(SD[k][l]*yp[k] for k in range(t,l)) + 
+			    gp.quicksum(min(SR[1][k],SD[k][l])*yr[k] for k in range(t,l)) >= SD[t][l])
+
 		# export .lp
 		#model.write("instance.lp")
 

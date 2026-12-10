@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{a4wide,amsmath,amssymb,amsthm}
+
+\usepackage{algorithm,algorithmic}
+
+\usepackage{enumerate}
+%usepackage{enumerate,newalg}
+\usepackage{latexsym,epsfig,graphicx}
+\usepackage{algorithmic}
+\usepackage{scalefnt}
+\newtheorem{problem}{Problem}
+\newtheorem{Obs}{Observation}
+\newtheorem{Prop}{Proposition}
+\newtheorem{lemma}[Prop]{Lemma}
+\newtheorem{Def}{Definition}
+\newtheorem{question}{Question}
+\newtheorem{corollary}[Prop]{Corollary}
+\newtheorem{Th}[Prop]{Theorem}
+\newtheorem{Claim}[Prop]{Claim}
+\newtheorem{example}[Prop]{Example}
+\newcommand{\cqfd}
+{%
+\mbox{}%
+\nolinebreak%
+\hfill%
+\rule{2mm}{2mm}%
+\medbreak%
+\par%
+}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\N}{{\mathbb Z_+}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\conv}{{\rm conv}}
+\newcommand{\rk}{\mathrm rk}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+
+\newcommand{\problemname}{economic lot-sizing with remanufacturing }
+\newcommand{\problemnameseparate}{economic lot-sizing with remanufacturing and separate setups }
+\newcommand{\problemnamejoint}{economic lot-sizing with remanufacturing and joint setups }
+
+\newenvironment{pf}{\begin{trivlist} \item[] {\em Proof:}}{\hspace*{\stretch{1}} $\Box$ \end{trivlist}}
+
+\title{Lagrangean Relaxation \problemname}
+
+\usepackage{epsfig,lscape}
+\usepackage{subfigure}
+
+\begin{document}
+
+\author{
+Jesus O. Cunha 
+{\thanks{DEMA, UFC.  
+({\tt jesus.ossian@dema.ufc.br}). 
+}} 
+\and 
+Paula Andressa{
+\thanks{MMQ, UFC.  
+({\tt }). }}
+}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+\\
+
+{\bf Keywords:} lot-sizing with remanufacturing 
+\end{abstract}
+
+
+\section{The standard formulation}
+\label{sec:standard_uls}
+
+\begin{align} 
+\min & \sum_{t=1}^{n} (h^{p}_t s^{p}_t+ \overline{p}^{p}_t x^{p}_t + f^{p}_t y^p_t) + \sum_{t=1}^{n} (h^{r}_t s^{r}_t+ \overline{p}^{r}_t x^{r}_t + f^{r}_t y^r_t) \label{std_obj} \\
+& s^{p}_{t-1}+x^{p}_t + x^{r}_t= d_t + s^{p}_t, \textrm{ for } 1 \leq t \leq n, \label{std_con1}\\
+& s^{r}_{t-1}+ {r}_t = x^{r}_t + s^{r}_t, \textrm{ for } 1 \leq t \leq n, \label{std_con2}\\
+& x^{p}_t \leq d_{t,n} y^p_t, \textrm{ for } 1 \leq t \leq n, \label{std_con3}\\
+& x^{r}_t \leq \min\{r_{1t}, d_{t,n}\} y^r_t, \textrm{for } 1 \leq t \leq n, \label{std_con4}\\
+& s_{t-1}^{p} + \sum_{k=t}^l d_{kl} (y_k^p + y_k^r) \geq d_{tl}, \textrm{nfor } 2 \leq t \leq l \leq n \label{std_con5}\\
+& s^r_l + \sum_{k =t}^l r_{tk} y^r_k \geq r_{tl}, \textrm{ for } 1 \leq t \leq l \leq n \label{std_con6}\\
+& x^p,x^r,s^p,s^r \in \R^{n}_+,  \label{std_con7}\\
+& y^p,y^r \in \{0,1\}^{n}. \label{std_con8}
+\end{align}
+ 
+
+\section{The shortest path formulation}
+\label{sp_uls}
+
+
+Consider $z_{ij}^{sp}$ to be the fraction of demand in periods from $i$ to $j$ that is fulfilled by new items produced in period $i$, $z_{ij}^{sr}$ to be the fraction of demand in periods from $i$ to $j$ that is fulfilled by items remanufactured in period $i$, $z_{ij}^{r}$ to be the fraction of returned items in periods from $i$ to $j$ that is remanufactured in period $j$, and $l_t$ to be the fraction of returned items in periods from $t$ to $n$ that is added to the final inventory of returned items at the end of period $n$.
+Defining the following cost parameters:
+
+\begin{align*}
+C_{ij}^{sp} & = \overline{p}_{i}^{p} d_{ij} + \sum_{t=i}^{j-1} h_{t}^{p}
+d_{t+1,j}, \textrm{for } 1 \leq i \leq j \leq n, \\
+C_{ij}^{sr} & = \overline{p}_{i}^{r} d_{ij} + \sum_{t=i}^{j-1} h_{t}^{p}
+d_{t+1,j}, \textrm{for } 1 \leq i \leq j \leq n, \\
+C_{ij}^{r} & = \sum_{t=i}^{j-1} h_{t}^{r} r_{it}, \textrm{ for } 1 \leq i \leq j \leq n, \\
+C_{t}^{l}  & = \sum_{j=t}^{n} h_{j}^{r} d_{tj}, \textrm{ for } 1 \leq t \leq n, 
+\end{align*}
+a shortest path formulation for ELSRs was presented in \cite{Retetal14} as:
+
+\begin{align}
+\min & \sum_{t = 1}^{n} \left( f_{t}^{p} y_{t}^{p} + f_{t}^{r}
+y_{t}^{r} + C_{t}^{l} l_{t} \right) + \sum_{i=1}^{n} \sum_{j=i}^{n}
+\left( C_{ij}^{sp} z_{ij}^{sp} + C_{ij}^{sr} z_{ij}^{sr} + C_{ij}^{r} z_{ij}^{r} \right) \label{sp_obj} \\
+& \sum_{j=1}^{n} \left( z_{1j}^{sp} + z_{1j}^{sr} \right) = 1, \label{sp_con1} \\
+& \sum_{i=1}^{t-1} \left( z_{i,t-1}^{sp} + z_{i,t-1}^{sr} \right) =
+\sum_{j=t}^{n} \left( z_{tj}^{sp} + z_{tj}^{sr} \right), \textrm{ for } 2 \leq t \leq n, \label{sp_con2} \\
+& \sum_{j=t}^{n} z_{tj}^{sp} \leq y_{t}^{p}, \textrm{ for } 1 \leq t \leq n, \label{sp_con3} \\
+& \sum_{j=t}^{n} z_{tj}^{sr} \leq y_{t}^{r}, \textrm{ for } 1 \leq t \leq n, \label{sp_con4} \\
+& \sum_{j=1}^{n} z_{1j}^{r} + l_{1} = 1, \label{sp_con5} \\
+& \sum_{i=1}^{t-1} z_{i,t-1}^{r}  = \sum_{j=t}^{n} z_{tj}^{r} +
+l_{t}, \textrm{ for } 2 \leq t \leq n, \label{sp_con6} \\
+& \sum_{i=1}^{t} z_{it}^{r} \leq y_{t}^{r}, \textrm{ for } 1 \leq t \leq n, \label{sp_con7} \\
+& \sum_{i=1}^{t} r_{it} z_{it}^{r} = \sum_{j=t}^{n} d_{tj}
+z_{tj}^{sr}, \textrm{ for } 1 \leq t \leq n, \label{sp_con8} \\
+& z_{ij}^{sm}, z_{ij}^{sr}, z_{ij}^{r} \geq 0, \textrm{ for } 1 \leq i \leq j \leq n, \label{sp_con9}\\
+& y^p,y^r \in \{0,1\}^{n}. \label{sp_con10}
+\end{align}
+
+The objective function minimizes the total cost.
+The shortest path constraints for finished items are given by (\ref{sp_con1})-(\ref{sp_con4}), with (\ref{sp_con1})-(\ref{sp_con2}) being flow conservation constraints and (\ref{sp_con3})-(\ref{sp_con4}) setup enforcing constraints. 
+The shortest path constraints for the returned items are given by (\ref{sp_con5})-(\ref{sp_con7}), with (\ref{sp_con5})-(\ref{sp_con6}) being flow conservation constraints and (\ref{sp_con7}) setup enforcing constraints. 
+Constraints (\ref{sp_con8}) link the $z^{r}$ with the $z^{sr}$ variables. 
+Constraints (\ref{sp_con9}) and (\ref{sp_con10}) are non negativity and integrality constraints on the variables.
+
+
+\section{A multicommodity reformulation}
+\label{mc_uls}
+
+Define the variables $w^p_{kt}$ to be the amount of new items produced in period $k$ to satisfy demand in period $t$, $w^r_{kt}$ to be the amount remanufactured in period $k$ to satisfy demand in period $t$, and $o^r_{kt}$ to be the amount of returned items arriving in period $k$ to be remanufactured in period $t$. 
+A multicommodity formulation to the problem can be obtained as follows:
+\begin{align} 
+\min & \sum_{t=1}^{n} (p^{p}_t x^{p}_t + f^{p}_t y^p_t) + \sum_{t=1}^{n} (p^{r}_t x^{r}_t + f^{r}_t y^r_t)  \nonumber \\
+& \sum_{k=1}^t (w^{p}_{kt} + w^{r}_{kt}) \geq d_{t}, \textrm{ for } 1 \leq t \leq n, \label{mc_con1}\\
+& \sum_{k=1}^{t}o^{r}_{kt}  = \sum_{k=t}^{n}w^{r}_{tk}, \textrm{for } 1 \leq t \leq n, \label{mc_con2}\\
+& \sum_{t=k}^{n}o^{r}_{kt} \leq r_{k}, \textrm{ for } 1 \leq k \leq t \leq n, \label{mc_con3}\\
+& w^{p}_{kt} \leq d_{t} y^p_k, \textrm{ for } 1 \leq k \leq t \leq n, \label{mc_con4}\\
+& w^{r}_{kt} \leq \min\{r_{1k}, d_{t}\} y^r_k, \textrm{ for } 1 \leq k \leq t \leq n, \label{mc_con5}\\
+& o^{r}_{kt} \leq r_{k} y^r_t, \textrm{ for } 1 \leq k \leq t \leq n, \label{mc_con6}\\
+& x^{p}_{t} = \sum_{k=t}^{n}w^p_{tk}, \textrm{ for } 1 \leq t \leq n, \label{mc_con7}\\
+& x^{r}_{t} = \sum_{k=t}^{n}w^r_{tk}, \textrm{for } 1 \leq t \leq n, \label{mc_con8}\\
+& w^p,w^r,o^{r} \in \R^{n\times n}_+, & \label{mc_con9}\\
+& y^p,y^r \in \{0,1\}^{n}. \label{mc_con10}
+\end{align}
+
+The objective function minimizes the total cost.
+Constraints (\ref{mc_con1}) guarantee that the demand for a given period is fulfilled by production and/or remanufacturing happening latest in that period.
+Constraints (\ref{mc_con2}) associate the returned items to be remanufactured in a given period to the real amount remanufactured in that period.
+Constraints (\ref{mc_con3}) imply that the amount to be remanufactured does not exceed the amount of available returned items.
+Constraints (\ref{mc_con4}), (\ref{mc_con5}) and (\ref{mc_con6}) are setup enforcing constraints on production and remanufacture.
+Constraints (\ref{mc_con7}) and (\ref{mc_con8}) link the multicommodity variables with the original ones.
+Constraints (\ref{mc_con9}) and (\ref{mc_con10}) are non negativity and integrality constraints on the variables.
+
+\section{A Wagner-Whitin based formulation}
+\label{sec:wwbasedseparate}
+
+\subsection{Valid inequalities available in the literature}
+
+The two families of valid inequalities to ELSRs available in the literature are variants of the Wagner-Whitin $(l,S)$-inequalities for the uncapacitated lot-sizing, and were used in the Wagner-Whitin based formulation presented in Retel Helmrich et al. \cite{Retetal14}.
+The first family of valid inequalities is related to the demands
+ \begin{equation}\label{eq:wwtype0helm}
+s_{t-1}^{p} + \sum_{k =t}^l d_{kl} (y_k^p + y_k^r) \geq d_{tl}, \ \textrm{for } 2 \leq t \leq l \leq n,  
+\end{equation}
+while the second one is associated to the returned items 
+\begin{equation}\label{ineq:wwlsrinequalities}
+s^r_l + \sum_{k =t}^l r_{tk} y^r_k \geq r_{tl}, \ \textrm{for } 1 \leq t \leq l \leq n.
+\end{equation}
+
+\bibliography{bibliography}
+\bibliographystyle{plain}
+
+\end{document}

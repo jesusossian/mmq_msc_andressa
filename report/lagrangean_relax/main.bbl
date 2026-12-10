@@ -1,0 +1,104 @@
+\begin{thebibliography}{10}
+
+\bibitem{Baketal14}
+M.F. Baki, B.A. Chaouch, and W.~Abdul-Kader.
+\newblock A heuristic solution procedure for the dynamic lot sizing problem
+  with remanufacturing and product recovery.
+\newblock {\em Computers \& Operations Research}, 43:225--236, 2014.
+
+\bibitem{BvRW84a}
+I.~Barany, T.J.~Van Roy, and L.A. Wolsey.
+\newblock Strong formulations for multi-item capacitated lot sizing.
+\newblock {\em Management Science}, 30(10):1255--1261, 1984.
+
+\bibitem{BvRW84}
+I.~Barany, T.J.~Van Roy, and L.A. Wolsey.
+\newblock Uncapacitated lot-sizing: {T}he convex hull of solutions.
+\newblock {\em Mathematical Programming}, 22:32--43, 1984.
+
+\bibitem{EppMar87}
+G.D. Eppen and R.K. Martin.
+\newblock Solving capacitated multi-item lot-sizing problems using variable
+  definition.
+\newblock {\em Operations Research}, 35:832--848, 1987.
+
+\bibitem{Ret13}
+M.J.~Retel Helmrich.
+\newblock {\em Green Lot-Sizing}.
+\newblock PhD thesis, Erasmus University Rotterdam, Netherlands, 2013.
+
+\bibitem{Retetal14}
+M.J.~Retel Helmrich, R.~Jans, W.~van~den Heuvel, and A.P.M. Wagelmans.
+\newblock Economic lot-sizing with remanufacturing: complexity and efficient
+  formulations.
+\newblock {\em IIE Transactions}, 46(1):67--86, 2014.
+
+\bibitem{Retetal15}
+M.J.~Retel Helmrich, R.~Jans, W.~van~den Heuvel, and A.P.M. Wagelmans.
+\newblock The economic lot-sizing problem with an emission capacity constraint.
+\newblock {\em European Journal of Operational Research}, 241(1):50 -- 62,
+  2015.
+
+\bibitem{KraBil77}
+J.~Krarup and O.~Bilde.
+\newblock Plant location, set covering and economic lot sizes: {A}n ${O}(mn)$
+  algorithm for structured problems.
+\newblock In L.~Collatz et~al., editor, {\em Optimierung bei
+  Graphentheoretischen und Ganzzahligen Probleme}, pages 155--180, Basel, 1977.
+  Birkhauser Verlag.
+
+\bibitem{PocWol06}
+Y.~Pochet and L.A. Wolsey.
+\newblock {\em Production Planning by Mixed Integer Programming}.
+\newblock Springer, New York, 2006.
+
+\bibitem{RicSom00}
+K.~Richter and M.~Sombrutzki.
+\newblock Remanufacturing planning for the reverse {W}agner/{W}hitin models.
+\newblock {\em European Journal of Operational Research}, 121(2):304--315,
+  2000.
+
+\bibitem{RicWeb01}
+K.~Richter and J.~Weber.
+\newblock The reverse {W}agner/{W}hitin model with variable manufacturing and
+  remanufacturing cost.
+\newblock {\em International Journal of Production Economics},
+  71(1–3):447--456, 2001.
+
+\bibitem{Sah13}
+F.~Sahling.
+\newblock A column-generation approach for a short-term production planning
+  problem in closed-loop supply chains.
+\newblock {\em BuR - Business Research}, 6(1):55--75, 2013.
+
+\bibitem{Sch11}
+T.~Schulz.
+\newblock A new {S}ilver–{M}eal based heuristic for the single-item dynamic
+  lot sizing problem with returns and remanufacturing.
+\newblock {\em International Journal of Production Research}, 49(9):2519--2533,
+  2011.
+
+\bibitem{Sifetal15}
+A.~Sifaleras, I.~Konstantaras, and N.~Mladenovi\'{c}.
+\newblock Variable neighborhood search for the economic lot sizing problem with
+  product returns and recovery.
+\newblock {\em International Journal of Production Economics}, 160:133--143,
+  2015.
+
+\bibitem{Teuetal06}
+R.H. Teunter, Z.P. Bayindir, and W.~van~den Heuvel.
+\newblock Dynamic lot sizing with product returns and remanufacturing.
+\newblock {\em International Journal of Production Research},
+  44(20):4377--4400, 2006.
+
+\bibitem{VVyWol04}
+M.~Van Vyve and L.A. Wolsey.
+\newblock Approximate extended formulations.
+\newblock {\em Mathematical Programming B}, 105:501--522, 2006.
+
+\bibitem{WagWhi58}
+H.M. Wagner and T.M. Whitin.
+\newblock Dynamic version of the economic lot size model.
+\newblock {\em Management Science}, 5(1):89--96, 1958.
+
+\end{thebibliography}
